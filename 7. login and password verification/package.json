@@ -1,0 +1,12 @@
+{
+  "name": "backend-learning",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env app.js",
+    "dev": "node --watch --env-file=.env app.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0"
+  }
+}
