@@ -9,6 +9,7 @@ The HTTP endpoints stay almost the same. What changes is where the controllers r
 - [Learning goals](#learning-goals)
 - [How the architecture changes](#how-the-architecture-changes)
 - [Installation](#installation)
+- [Project structure](#project-structure)
 - [Creating the database](#creating-the-database)
 - [Configuring the connection](#configuring-the-connection)
 - [Understanding the connection pool](#understanding-the-connection-pool)
@@ -17,7 +18,6 @@ The HTTP endpoints stay almost the same. What changes is where the controllers r
 - [CRUD with SQL](#crud-with-sql)
 - [Running and testing the API](#running-and-testing-the-api)
 - [Common setup problems](#common-setup-problems)
-- [What to remember](#what-to-remember)
 
 ## Learning goals
 
@@ -122,6 +122,26 @@ export function errorHandler(
   });
 }
 ```
+
+## Project structure
+
+```text
+4. PostgreSQL/
+├── controllers/
+│   └── employeeController.js # Asynchronous database operations
+├── db/
+│   └── index.js              # PostgreSQL connection pool
+├── middleware/
+│   └── errorHandler.js       # Centralized error handling
+├── routes/
+│   └── employeeRoutes.js     # Employee endpoint definitions
+├── app.js                    # Express application setup
+├── .env                      # Local database settings; do not commit
+├── package.json
+└── package-lock.json
+```
+
+The database module exports one shared pool. Controllers import that pool and use it for every query, while the router remains concerned only with mapping HTTP endpoints to controller functions.
 
 ## Creating the database
 
@@ -454,32 +474,4 @@ Restart the Express server and send the `GET` request again. The employee remain
 
 PostgreSQL may return a `NUMERIC` salary as a string such as `"4200.00"`. This avoids accidental precision loss and is normal behavior for many database drivers.
 
-## Common beginner mistakes
-
-- Putting a real database password directly in committed source code.
-- Forgetting `await` before `pool.query()`.
-- Building SQL with request values through string interpolation.
-- Using placeholders in a different order from the values array.
-- Assuming an empty `rows` array is an application error instead of a normal “not found” result.
-- Creating the table in one database while the application connects to another.
-
-## What to remember
-
-```text
-pg
-→ lets Node.js communicate with PostgreSQL
-
-Pool
-→ manages reusable database connections
-
-await pool.query(...)
-→ runs an asynchronous SQL query
-
-$1, $2, ...
-→ parameter placeholders for external values
-
-result.rows
-→ rows returned by PostgreSQL
-```
-
-You now have the same employee API from Chapter 1, organized into application layers and backed by persistent storage.
+At this stage, the employee API has the same public operations introduced in Chapter 1, but its code is organized into application layers and its data is stored persistently in PostgreSQL.

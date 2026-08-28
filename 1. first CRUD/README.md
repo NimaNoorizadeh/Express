@@ -6,13 +6,13 @@ In this chapter, you will build a small employee API in a single file. The goal 
 
 - [Learning goals](#learning-goals)
 - [Installation](#installation)
+- [Project structure](#project-structure)
 - [Starting an Express server](#starting-an-express-server)
 - [Understanding routes](#understanding-routes)
 - [The employee data](#the-employee-data)
 - [CRUD operations](#crud-operations)
 - [HTTP status codes](#http-status-codes)
 - [Testing the API](#testing-the-api)
-- [What to remember](#what-to-remember)
 
 ## Learning goals
 
@@ -63,6 +63,17 @@ The source uses JavaScript `import` syntax. If your Node.js version reports that
   }
 }
 ```
+
+## Project structure
+
+```text
+1. first CRUD/
+├── app.js            # Express application, routes, and employee data
+├── package.json      # Project metadata and dependencies
+└── package-lock.json # Exact installed dependency versions
+```
+
+This first chapter deliberately keeps the entire API in `app.js`. The compact structure makes the relationship between the application, its routes, and the in-memory data easy to follow. Later chapters divide these responsibilities into separate modules.
 
 ## Starting an Express server
 
@@ -316,23 +327,4 @@ curl -X DELETE http://localhost:5000/employees/1
 
 In Windows PowerShell, use `curl.exe` in these commands if `curl` is mapped to another PowerShell command.
 
-## Common beginner mistakes
-
-- Forgetting `app.use(express.json())`, which leaves JSON body data unavailable.
-- Comparing `req.params.id` directly with a number without converting it.
-- Sending more than one response from the same route.
-- Forgetting `return` after an early error response.
-- Expecting in-memory changes to remain after restarting the server.
-
-## What to remember
-
-```text
-Route = HTTP method + path + handler
-
-req.params → values from the URL
-req.body   → values from the request body
-res.json() → sends a JSON response
-res.status() → sets the HTTP status
-```
-
-The next chapter keeps the same API but separates routes and request-handling logic into different files.
+Chapter 2 keeps the same API but separates route definitions, request-handling logic, and reusable middleware into different files.

@@ -8,6 +8,7 @@ This chapter shows where each type of failure belongs in an Express application.
 
 - [Learning goals](#learning-goals)
 - [Installation](#installation)
+- [Project structure](#project-structure)
 - [Types of API errors](#types-of-api-errors)
 - [Validating employee data](#validating-employee-data)
 - [Create validation vs update validation](#create-validation-vs-update-validation)
@@ -16,7 +17,6 @@ This chapter shows where each type of failure belongs in an Express application.
 - [Middleware order](#middleware-order)
 - [Completing this chapter](#completing-this-chapter)
 - [Testing error responses](#testing-error-responses)
-- [What to remember](#what-to-remember)
 
 ## Learning goals
 
@@ -61,6 +61,25 @@ npm run dev
 ```
 
 The API listens on `http://localhost:5000`.
+
+## Project structure
+
+```text
+3. Error Handling/
+├── controllers/
+│   └── employeeController.js  # Employee request handlers
+├── middleware/
+│   ├── errorHandler.js        # Centralized unexpected-error response
+│   ├── logger.js              # Request logging
+│   └── validateEmployee.js    # Create and update validation
+├── routes/
+│   └── employeeRoutes.js      # Employee endpoint definitions
+├── app.js                     # Application setup and middleware order
+├── package.json
+└── package-lock.json
+```
+
+The structure keeps request validation outside the controllers and gives unexpected errors a single response path. This lets controllers concentrate on employee operations while middleware handles concerns shared across routes.
 
 ## Types of API errors
 
@@ -376,29 +395,4 @@ Expected response:
 }
 ```
 
-## Common beginner mistakes
-
-- Using the create validator for `PATCH`, which incorrectly requires all fields.
-- Calling `next()` after already sending a validation error.
-- Placing the 404 handler before valid routes.
-- Defining an error handler with only three parameters.
-- Returning internal error details or stack traces to the client.
-- Forgetting to import `errorHandler` before registering it.
-
-## What to remember
-
-```text
-Invalid input
-→ validation middleware
-→ 400
-
-No matching route or resource
-→ 404
-
-Unexpected failure
-→ next(error)
-→ error middleware
-→ 500
-```
-
-The next chapter keeps this request structure but replaces the in-memory array with PostgreSQL.
+Together, validation middleware, route-level `404` responses, and centralized error middleware provide distinct handling for invalid input, missing resources, and unexpected failures. Chapter 4 keeps this request structure while replacing the in-memory array with PostgreSQL.

@@ -15,7 +15,6 @@ This chapter introduces separation of concerns: the application setup, routes, r
 - [Middleware](#middleware)
 - [How a request moves through the app](#how-a-request-moves-through-the-app)
 - [Completing this chapter](#completing-this-chapter)
-- [What to remember](#what-to-remember)
 
 ## Learning goals
 
@@ -165,7 +164,7 @@ The route then passes the function to Express:
 router.get("/", getEmployees);
 ```
 
-Notice that the route uses `getEmployees`, not `getEmployees()`.
+The route passes `getEmployees` as a function reference rather than calling `getEmployees()` immediately.
 
 ```text
 getEmployees
@@ -294,28 +293,4 @@ GET /employees
 
 and the client should receive the employee array.
 
-## Common beginner mistakes
-
-- Exporting a controller with `default` but importing it as a named export.
-- Calling the controller in the route instead of passing the function.
-- Forgetting `next()` in middleware that does not send a response.
-- Mounting the router before middleware that is supposed to run first.
-- Repeating `/employees` in both `app.use()` and every router path.
-
-## What to remember
-
-```text
-Router
-→ decides which controller should run
-
-Controller
-→ handles the request and creates the response
-
-Middleware
-→ performs shared work before or after a route
-
-next()
-→ passes control to the next matching function
-```
-
-The next chapter adds validation and gives errors their own place in the request pipeline.
+With these responsibilities separated, route files describe the public API, controllers implement its behavior, and middleware provides functionality shared by multiple routes. Chapter 3 extends this structure with validation and centralized error handling.
