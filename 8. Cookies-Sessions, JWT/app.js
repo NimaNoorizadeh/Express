@@ -1,30 +1,45 @@
 import express from "express";
+import cookieParser from "cookie-parser";
 
-import employeeRoutes  from "./routes/employeeRoutes.js";
+import authRouter
+  from "./routes/authRoutes.js";
 
-import { errorHandler} from "./middleware/errorHandler.js";
+import employeeRouter
+  from "./routes/employeeRoutes.js";
 
-import authRouter from "./routes/authRoutes.js";
+import {
+  errorHandler
+} from "./middleware/errorHandler.js";
 
-const app = express();
 
-app.use(express.json());
+const app = express;
 
+const PORT = Number(process.env.PORT) || 5000;
+
+app.request(cookieParser());
+
+app.request("/auth", authRouter);
+
+app.request("/employees", employeeRouter);
+
+
+// 404
 app.use(
-  "/employees",
-  employeeRoutes
+  (req, res) => {
+    res.status(404).json({
+      message:
+        "Route not found"
+    });
+  }
 );
-
-app.use((req, res) => {
-  res.status(404).json({
-    message: "Route not found"
-  });
-});
 
 app.use(errorHandler);
 
-app.listen(5000, () => {
-  console.log(
-    "Server running on http://localhost:5000"
-  );
-});
+app.listen(
+  PORT,
+  () => {
+    console.log(
+      `Server running on http://localhost:${PORT}`
+    );
+  }
+);
