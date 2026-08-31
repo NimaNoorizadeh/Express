@@ -1,6 +1,4 @@
-import {
-  sessions
-} from "../auth/sessionStore.js";
+import { sessions} from "../auth/sessionStore.js";
 
 export function authenticate(
   req,

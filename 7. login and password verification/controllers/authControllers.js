@@ -99,3 +99,78 @@ export async function register( req, res, next){
     next(error);
   }
 }
+
+export async function login(req, res, next){
+
+  try{
+
+    const{
+      email,
+      password
+    } = req.body;
+
+    if (
+      typeof email !== "string" ||
+      !email.trim()
+    ) {
+      return res.status(400).json({
+        message: "Email is required"
+      });
+    }
+
+    if (
+      typeof password !== "string" ||
+      !password
+    ) {
+      return res.status(400).json({
+        message: "Password is required"
+      });
+    }
+
+    const normalizedEmail =
+        email.trim().toLowerCase();
+
+    const result = await pool.query(
+        `
+          SELECT  id, name, email, password_hash
+          FROM users
+          WHERE email = $1
+        `,
+        [normalizedEmail]
+      );    
+
+
+    const user = result.rows[0];
+
+    if (!user) {
+      return res.status(401).json({
+        message: "Invalid email or password"
+      });
+    }
+
+    const passwordMatches =  await bcrypt.compare(
+          password,
+          user.password_hash
+        );
+
+
+    if (!passwordMatches) {
+      return res.status(401).json({
+        message: "Invalid email or password"
+      });
+    }    
+
+    res.json({
+      message: "Login successful",
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email
+      }
+    });
+
+
+  } catch (error) {
+    next(error);
+  }
+}
